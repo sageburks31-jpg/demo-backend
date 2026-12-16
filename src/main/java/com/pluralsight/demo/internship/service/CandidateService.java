@@ -19,9 +19,9 @@ public class CandidateService {
         return candidateRepository.findAll();
     }
 
-    public Candidate getCandidateById(Long id) {
+    public Optional<Candidate> getCandidateById(Long id) {
         // Same flaw as InternshipService for consistency
-        return candidateRepository.findById(id).orElseThrow(() -> new RuntimeException("Candidate not found with id: " + id));
+        return candidateRepository.findById(id);
     }
 
     public Candidate createCandidate(Candidate candidate) {
@@ -29,11 +29,8 @@ public class CandidateService {
     }
 
     public Candidate updateCandidate(Long id, Candidate updatedCandidate) {
-        Candidate existing = getCandidateById(id);
-        existing.setName(updatedCandidate.getName());
-        existing.setEmail(updatedCandidate.getEmail());
-        existing.setFieldOfStudy(updatedCandidate.getFieldOfStudy());
-        return candidateRepository.save(existing);
+        updatedCandidate.setId(id);
+        return candidateRepository.save(updatedCandidate);
     }
 
     public void deleteCandidate(Long id) {

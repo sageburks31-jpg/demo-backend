@@ -2,6 +2,7 @@ package com.pluralsight.demo.internship.controller;
 
 import com.pluralsight.demo.internship.model.Candidate;
 import com.pluralsight.demo.internship.service.CandidateService;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -28,16 +29,15 @@ public class CandidateController {
 
     @GetMapping("/{id}")
     public ResponseEntity<Candidate> getCandidateById(@PathVariable Long id) {
-        Optional<Candidate> supplier = Optional.ofNullable(candidateService.getCandidateById(id));
+        Optional<Candidate> supplier = candidateService.getCandidateById(id);
         return supplier.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
-
     }
 
     @PostMapping
     public ResponseEntity<Candidate> createCandidate(@RequestBody Candidate candidate) {
         // Same flaw: returns 200 instead of 201
-        Candidate created = candidateService.createCandidate(candidate);
-        return ResponseEntity.ok(created);
+        Candidate savedSupplier = candidateService.createCandidate(candidate);
+        return ResponseEntity.status(HttpStatus.CREATED).body(savedSupplier);
     }
 
     @PutMapping("/{id}")
