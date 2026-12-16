@@ -1,6 +1,9 @@
 package com.pluralsight.demo.internship.model;
 
 import jakarta.persistence.*;
+import org.springframework.http.ResponseEntity;
+
+import java.util.Optional;
 
 @Entity
 @Table(name = "internships")

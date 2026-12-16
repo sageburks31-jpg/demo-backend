@@ -2,10 +2,11 @@ package com.pluralsight.demo.internship.controller;
 
 import com.pluralsight.demo.internship.model.Internship;
 import com.pluralsight.demo.internship.service.InternshipService;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
+import java.util.*;
 
 @RestController
 @RequestMapping("/api/internships")
@@ -27,15 +28,14 @@ public class InternshipController {
     @GetMapping("/{id}")
     public ResponseEntity<Internship> getInternshipById(@PathVariable Long id) {
         // Intentional flaw: no try-catch, lets RuntimeException bubble up
-        Internship internship = internshipService.getInternshipById(id);
-        return ResponseEntity.ok(internship);
+        ResponseEntity<Internship> internship = internshipService.getInternshipById(id);
+        return ResponseEntity.ok(internship.getBody());
     }
 
     @PostMapping
     public ResponseEntity<Internship> createInternship(@RequestBody Internship internship) {
-        // Intentional flaw: returns 200 OK instead of 201 CREATED
-        Internship created = internshipService.createInternship(internship);
-        return ResponseEntity.ok(created);
+        Internship savedSupplier = internshipService.createInternship(internship);
+        return ResponseEntity.status(HttpStatus.CREATED).body(savedSupplier);
     }
 
     @PutMapping("/{id}")
