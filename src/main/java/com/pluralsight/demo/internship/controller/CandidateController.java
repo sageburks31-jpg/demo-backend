@@ -17,6 +17,7 @@ public class CandidateController {
 
     public CandidateController(CandidateService candidateService) {
         this.candidateService = candidateService;
+        candidateService.candidateExists(1L);
     }
 
     @GetMapping
@@ -55,4 +56,5 @@ public class CandidateController {
         candidateService.deleteCandidate(id);
         return ResponseEntity.noContent().build();
     }
+
 }

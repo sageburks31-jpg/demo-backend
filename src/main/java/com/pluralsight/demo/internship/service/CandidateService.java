@@ -43,4 +43,5 @@ public class CandidateService {
     public boolean candidateExists(Long id) {
         return candidateRepository.existsById(id);
     }
+
 }
