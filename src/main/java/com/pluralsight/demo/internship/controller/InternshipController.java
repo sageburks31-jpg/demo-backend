@@ -45,9 +45,7 @@ public class InternshipController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Internship> updateInternship(
-            @PathVariable Long id,
-            @RequestBody Internship internship) {
+    public ResponseEntity<Internship> updateInternship(@PathVariable Long id, @RequestBody Internship internship) {
         Internship updated = internshipService.updateInternship(id, internship);
         return ResponseEntity.ok(updated);
     }

@@ -35,7 +35,6 @@ public class CandidateController {
 
     @PostMapping
     public ResponseEntity<Candidate> createCandidate(@RequestBody Candidate candidate) {
-        // Same flaw: returns 200 instead of 201
         Candidate savedSupplier = candidateService.createCandidate(candidate);
         return ResponseEntity.status(HttpStatus.CREATED).body(savedSupplier);
     }
