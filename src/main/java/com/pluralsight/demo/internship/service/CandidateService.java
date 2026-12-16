@@ -2,11 +2,9 @@ package com.pluralsight.demo.internship.service;
 
 import com.pluralsight.demo.internship.model.Candidate;
 import com.pluralsight.demo.internship.repository.CandidateRepository;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 @Service
 public class CandidateService {
@@ -22,8 +20,8 @@ public class CandidateService {
     }
 
     public Candidate getCandidateById(Long id) {
-        Optional<Candidate> candidate = Optional.of(candidateRepository.getReferenceById(id));
-        return candidate.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build()).getBody();
+        // Same flaw as InternshipService for consistency
+        return candidateRepository.findById(id).orElseThrow(() -> new RuntimeException("Candidate not found with id: " + id));
     }
 
     public Candidate createCandidate(Candidate candidate) {
@@ -39,10 +37,6 @@ public class CandidateService {
     }
 
     public void deleteCandidate(Long id) {
-            candidateRepository.deleteById(id);
-    }
-
-    public boolean candidateExist(Long id) {
-        return candidateRepository.existsById(id);
+        candidateRepository.deleteById(id);
     }
 }

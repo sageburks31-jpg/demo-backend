@@ -1,9 +1,6 @@
 package com.pluralsight.demo.internship.model;
 
 import jakarta.persistence.*;
-import org.springframework.http.ResponseEntity;
-
-import java.util.Optional;
 
 @Entity
 @Table(name = "internships")
@@ -11,20 +8,24 @@ public class Internship {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(columnDefinition = "ID")
     private Long id;
 
+    @Column(columnDefinition = "TITLE")
     private String title;
-    
+
+    @Column(columnDefinition = "COMPANY")
     private String company;
     
     // Intentional flaw: no length constraint
     @Column(columnDefinition = "TEXT")
     private String description;
-    
+
+    @Column(columnDefinition = "LOCATION")
     private String location;
-    
-    // Intentional flaw: defaults to false, might be unexpected
-    private boolean published = false;
+
+    @Column(columnDefinition = "PUBLISHED")
+    private Boolean published;
 
     // Constructors
     public Internship() {
@@ -41,7 +42,6 @@ public class Internship {
     public Long getId() {
         return id;
     }
-
     public void setId(Long id) {
         this.id = id;
     }
@@ -49,7 +49,6 @@ public class Internship {
     public String getTitle() {
         return title;
     }
-
     public void setTitle(String title) {
         this.title = title;
     }
@@ -57,7 +56,6 @@ public class Internship {
     public String getCompany() {
         return company;
     }
-
     public void setCompany(String company) {
         this.company = company;
     }
@@ -65,7 +63,6 @@ public class Internship {
     public String getDescription() {
         return description;
     }
-
     public void setDescription(String description) {
         this.description = description;
     }
@@ -73,7 +70,6 @@ public class Internship {
     public String getLocation() {
         return location;
     }
-
     public void setLocation(String location) {
         this.location = location;
     }
@@ -81,8 +77,8 @@ public class Internship {
     public boolean isPublished() {
         return published;
     }
-
     public void setPublished(boolean published) {
         this.published = published;
     }
+
 }

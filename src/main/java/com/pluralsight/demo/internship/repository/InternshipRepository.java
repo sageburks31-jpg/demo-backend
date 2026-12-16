@@ -6,5 +6,6 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface InternshipRepository extends JpaRepository<Internship, Long> {
+    boolean existsByTitleAndCompany(String title, String company);
     // No custom queries yet
 }

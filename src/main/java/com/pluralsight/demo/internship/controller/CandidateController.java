@@ -2,7 +2,7 @@ package com.pluralsight.demo.internship.controller;
 
 import com.pluralsight.demo.internship.model.Candidate;
 import com.pluralsight.demo.internship.service.CandidateService;
-import org.springframework.http.HttpStatus;
+import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -33,21 +33,21 @@ public class CandidateController {
 
     @PostMapping
     public ResponseEntity<Candidate> createCandidate(@RequestBody Candidate candidate) {
-        Candidate savedSupplier = candidateService.createCandidate(candidate);
-        return ResponseEntity.status(HttpStatus.CREATED).body(savedSupplier);
+        // Same flaw: returns 200 instead of 201
+        Candidate created = candidateService.createCandidate(candidate);
+        return ResponseEntity.ok(created);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Candidate> updateCandidate(@PathVariable Long id, @RequestBody Candidate candidate) {
+    public ResponseEntity<Candidate> updateCandidate(
+            @PathVariable Long id,
+            @RequestBody Candidate candidate) {
         Candidate updated = candidateService.updateCandidate(id, candidate);
         return ResponseEntity.ok(updated);
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteCandidate(@PathVariable Long id) {
-        if (!candidateService.candidateExist(id)) {
-            return ResponseEntity.notFound().build();
-        }
         candidateService.deleteCandidate(id);
         return ResponseEntity.noContent().build();
     }
