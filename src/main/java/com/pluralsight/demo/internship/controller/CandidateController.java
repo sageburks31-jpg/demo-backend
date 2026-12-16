@@ -2,11 +2,11 @@ package com.pluralsight.demo.internship.controller;
 
 import com.pluralsight.demo.internship.model.Candidate;
 import com.pluralsight.demo.internship.service.CandidateService;
-import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/candidates")
@@ -27,8 +27,9 @@ public class CandidateController {
 
     @GetMapping("/{id}")
     public ResponseEntity<Candidate> getCandidateById(@PathVariable Long id) {
-        Candidate candidate = candidateService.getCandidateById(id);
-        return ResponseEntity.ok(candidate);
+        Optional<Candidate> supplier = Optional.ofNullable(candidateService.getCandidateById(id));
+        return supplier.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
+
     }
 
     @PostMapping
@@ -39,15 +40,18 @@ public class CandidateController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Candidate> updateCandidate(
-            @PathVariable Long id,
-            @RequestBody Candidate candidate) {
-        Candidate updated = candidateService.updateCandidate(id, candidate);
-        return ResponseEntity.ok(updated);
-    }
+    public ResponseEntity<Candidate> updateCandidate(@PathVariable Long id, @RequestBody Candidate candidate) {
+        if (!candidateService.candidateExists(id)) {
+            return ResponseEntity.notFound().build();
+        }
+        Candidate updatedActor = candidateService.updateCandidate(id, candidate);
+        return ResponseEntity.ok(updatedActor);}
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteCandidate(@PathVariable Long id) {
+        if (!candidateService.candidateExists(id)) {
+            return ResponseEntity.notFound().build();
+        }
         candidateService.deleteCandidate(id);
         return ResponseEntity.noContent().build();
     }
