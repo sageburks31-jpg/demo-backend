@@ -15,19 +15,17 @@ public class InternshipService {
     private final InternshipRepository internshipRepository;
 
     @Value("${internships.auto-publish}")
-    private boolean autoPublish;
+    private boolean autoPublish = true;
 
     public InternshipService(InternshipRepository internshipRepository) {
         this.internshipRepository = internshipRepository;
     }
 
     public List<Internship> getAllInternships() {
-        // Intentional flaw: filters out unpublished, might not be what we want
         return internshipRepository.findAll().stream().filter(Internship::isPublished).collect(Collectors.toList());
     }
 
     public Internship getInternshipById(Long id) {
-        // Intentional flaw: throws RuntimeException instead of proper exception
         return internshipRepository.findById(id).orElseThrow(() -> new RuntimeException("Internship not found with id: " + id));
     }
 
@@ -36,7 +34,6 @@ public class InternshipService {
             throw new DuplicateEmailException(internship.getTitle(), internship.getCompany());
         }
         internship.setPublished(autoPublish);
-
         return internshipRepository.save(internship);
     }
 

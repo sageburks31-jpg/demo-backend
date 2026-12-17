@@ -17,8 +17,7 @@ public class Internship {
     @Column(columnDefinition = "COMPANY")
     private String company;
     
-    // Intentional flaw: no length constraint
-    @Column(columnDefinition = "TEXT")
+    @Column(columnDefinition = "DESCRIPTION")
     private String description;
 
     @Column(columnDefinition = "LOCATION")

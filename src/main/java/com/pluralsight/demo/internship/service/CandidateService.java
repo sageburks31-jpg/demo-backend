@@ -15,7 +15,7 @@ public class CandidateService {
     private final CandidateRepository candidateRepository;
 
     @Value("${candidates.auto-publish}")
-    private boolean autoPublish;
+    private boolean autoPublish = true;
 
     public CandidateService(CandidateRepository candidateRepository) {
         this.candidateRepository = candidateRepository;

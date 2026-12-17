@@ -8,6 +8,7 @@ public class Candidate {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(columnDefinition = "ID")
     private Long id;
 
     @Column(columnDefinition = "NAME")
@@ -32,7 +33,6 @@ public class Candidate {
         this.fieldOfStudy = fieldOfStudy;
     }
 
-    // Getters and Setters
     public Long getId() {
         return id;
     }
