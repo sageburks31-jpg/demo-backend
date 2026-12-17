@@ -9,7 +9,7 @@ import java.util.*;
 @Repository
 public interface CandidateRepository extends JpaRepository<Candidate, Long> {
     boolean existsByNameAndFieldOfStudy(String Name, String FieldOfStudy);
-    List<Candidate> findByCompanyContainingIgnoreCaseAndPublishedTrue(String company);
+    List<Candidate> findByNameContainingIgnoreCaseAndPublishedTrue(String name);
 
     // No custom queries yet
 }

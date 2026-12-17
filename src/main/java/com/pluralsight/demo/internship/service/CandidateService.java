@@ -30,7 +30,7 @@ public class CandidateService {
     }
 
     public List<Candidate> searchByCompany(String company) {
-        return candidateRepository.findByCompanyContainingIgnoreCaseAndPublishedTrue(company);
+        return candidateRepository.findByNameContainingIgnoreCaseAndPublishedTrue(company);
     }
 
     public Candidate createCandidate(Candidate candidate) {
