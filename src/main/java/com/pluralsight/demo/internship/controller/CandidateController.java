@@ -34,6 +34,12 @@ public class CandidateController {
         return supplier.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
     }
 
+    @GetMapping("/search/company={company}")
+    public ResponseEntity<List<Candidate>> searchByCompany(@PathVariable String company) {
+        List<Candidate> results = candidateService.searchByCompany(company);
+        return ResponseEntity.ok(results);
+    }
+
     @PostMapping
     public ResponseEntity<Candidate> createCandidate(@RequestBody Candidate candidate) {
         ResponseEntity<Candidate> responseEntity;

@@ -15,7 +15,7 @@ public class CandidateService {
     private final CandidateRepository candidateRepository;
 
     @Value("${candidates.auto-publish}")
-    private boolean autoPublish = true;
+    private boolean autoPublish;
 
     public CandidateService(CandidateRepository candidateRepository) {
         this.candidateRepository = candidateRepository;
@@ -26,7 +26,11 @@ public class CandidateService {
     }
 
     public Candidate getCandidateById(Long id) {
-        return candidateRepository.findById(id).orElseThrow(() -> new RuntimeException("Internship not found with id: " + id));
+        return candidateRepository.findById(id).orElseThrow(() -> new RuntimeException("Candidate not found with id: " + id));
+    }
+
+    public List<Candidate> searchByCompany(String company) {
+        return candidateRepository.findByCompanyContainingIgnoreCaseAndPublishedTrue(company);
     }
 
     public Candidate createCandidate(Candidate candidate) {

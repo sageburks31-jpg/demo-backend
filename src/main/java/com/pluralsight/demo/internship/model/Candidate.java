@@ -1,6 +1,9 @@
 package com.pluralsight.demo.internship.model;
 
 import jakarta.persistence.*;
+import org.springframework.http.ResponseEntity;
+
+import java.util.Optional;
 
 @Entity
 @Table(name = "candidates")
@@ -17,7 +20,7 @@ public class Candidate {
     @Column(columnDefinition = "EMAIL")
     private String email;
 
-    @Column(columnDefinition = "FIELD-OF-STUDY")
+    @Column(columnDefinition = "FIELD_OF_STUDY")
     private String fieldOfStudy;
 
     @Column(columnDefinition = "PUBLISHED")
@@ -72,4 +75,5 @@ public class Candidate {
     public void setPublished(Boolean published) {
         this.published = published;
     }
+
 }

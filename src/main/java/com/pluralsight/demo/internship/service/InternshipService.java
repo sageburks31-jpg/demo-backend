@@ -15,7 +15,7 @@ public class InternshipService {
     private final InternshipRepository internshipRepository;
 
     @Value("${internships.auto-publish}")
-    private boolean autoPublish = true;
+    private boolean autoPublish;
 
     public InternshipService(InternshipRepository internshipRepository) {
         this.internshipRepository = internshipRepository;
