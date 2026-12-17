@@ -10,11 +10,17 @@ public class Candidate {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(columnDefinition = "NAME")
     private String name;
-    
+
+    @Column(columnDefinition = "EMAIL")
     private String email;
-    
+
+    @Column(columnDefinition = "FIELD-OF-STUDY")
     private String fieldOfStudy;
+
+    @Column(columnDefinition = "PUBLISHED")
+    private Boolean published;
 
     // Constructors
     public Candidate() {
@@ -57,5 +63,13 @@ public class Candidate {
 
     public void setFieldOfStudy(String fieldOfStudy) {
         this.fieldOfStudy = fieldOfStudy;
+    }
+
+    public Boolean isPublished() {
+        return published;
+    }
+
+    public void setPublished(Boolean published) {
+        this.published = published;
     }
 }

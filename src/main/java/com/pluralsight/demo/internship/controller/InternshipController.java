@@ -18,6 +18,7 @@ public class InternshipController {
 
     public InternshipController(InternshipService internshipService) {
         this.internshipService = internshipService;
+        internshipService.internshipExists(1L);
     }
 
     @GetMapping
@@ -28,30 +29,42 @@ public class InternshipController {
 
     @GetMapping("/{id}")
     public ResponseEntity<Internship> getInternshipById(@PathVariable Long id) {
-        // Intentional flaw: no try-catch, lets RuntimeException bubble up
-        Internship internship = internshipService.getInternshipById(id);
-        return ResponseEntity.ok(internship);
+        ResponseEntity<Internship> responseEntity;
+        try {
+            Internship internship = internshipService.getInternshipById(id);
+            responseEntity = ResponseEntity.status(HttpStatus.CREATED).body(internship);
+        } catch (DuplicateEmailException e) {
+            responseEntity = ResponseEntity.status(HttpStatus.CONFLICT).build();
+        }
+        return responseEntity;
     }
 
     @PostMapping
     public ResponseEntity<Internship> createInternship(@RequestBody Internship internship) {
-        // Intentional flaw: returns 200 OK instead of 201 CREATED
+        ResponseEntity<Internship> responseEntity;
         try {
             Internship created = internshipService.createInternship(internship);
-            return ResponseEntity.ok(created);
+            responseEntity = ResponseEntity.status(HttpStatus.CREATED).body(created);
         } catch (DuplicateEmailException e) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).build();
+            responseEntity = ResponseEntity.status(HttpStatus.CONFLICT).build();
         }
+        return responseEntity;
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<Internship> updateInternship(@PathVariable Long id, @RequestBody Internship internship) {
+        if (!internshipService.internshipExists(id)) {
+            return ResponseEntity.notFound().build();
+        }
         Internship updated = internshipService.updateInternship(id, internship);
         return ResponseEntity.ok(updated);
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteInternship(@PathVariable Long id) {
+        if (!internshipService.internshipExists(id)) {
+            return ResponseEntity.notFound().build();
+        }
         internshipService.deleteInternship(id);
         return ResponseEntity.noContent().build();
     }

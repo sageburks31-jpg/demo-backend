@@ -1,36 +1,49 @@
 package com.pluralsight.demo.internship.service;
 
+import com.pluralsight.demo.internship.exception.DuplicateEmailException;
 import com.pluralsight.demo.internship.model.Candidate;
 import com.pluralsight.demo.internship.repository.CandidateRepository;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Service
 public class CandidateService {
 
     private final CandidateRepository candidateRepository;
 
+    @Value("${candidates.auto-publish}")
+    private boolean autoPublish;
+
     public CandidateService(CandidateRepository candidateRepository) {
         this.candidateRepository = candidateRepository;
     }
 
     public List<Candidate> getAllCandidates() {
-        return candidateRepository.findAll();
+        return candidateRepository.findAll().stream().filter(Candidate::isPublished).collect(Collectors.toList());
     }
 
-    public Optional<Candidate> getCandidateById(Long id) {
-        // Same flaw as InternshipService for consistency
-        return candidateRepository.findById(id);
+    public Candidate getCandidateById(Long id) {
+        return candidateRepository.findById(id).orElseThrow(() -> new RuntimeException("Internship not found with id: " + id));
     }
 
     public Candidate createCandidate(Candidate candidate) {
+        if (candidateRepository.existsByNameAndFieldOfStudy(candidate.getName(), candidate.getFieldOfStudy())) {
+            throw new DuplicateEmailException(candidate.getName(), candidate.getFieldOfStudy());
+        }
+        candidate.setPublished(autoPublish);
+
         return candidateRepository.save(candidate);
     }
-
     public Candidate updateCandidate(Long id, Candidate updatedCandidate) {
-        updatedCandidate.setId(id);
-        return candidateRepository.save(updatedCandidate);
+        Candidate existing = getCandidateById(id);
+        existing.setEmail(updatedCandidate.getEmail());
+        existing.setFieldOfStudy(updatedCandidate.getFieldOfStudy());
+        existing.setName(updatedCandidate.getName());
+        existing.setPublished(updatedCandidate.isPublished());
+        return candidateRepository.save(existing);
     }
 
     public void deleteCandidate(Long id) {

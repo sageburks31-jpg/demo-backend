@@ -32,15 +32,11 @@ public class InternshipService {
     }
 
     public Internship createInternship(Internship internship) {
-        // the rule: a company can't post the same internship twice
         if (internshipRepository.existsByTitleAndCompany(internship.getTitle(), internship.getCompany())) {
             throw new DuplicateEmailException(internship.getTitle(), internship.getCompany());
         }
+        internship.setPublished(autoPublish);
 
-        // Apply auto-publish config
-        if (autoPublish) {
-            internship.setPublished(true);
-        }
         return internshipRepository.save(internship);
     }
 
@@ -56,5 +52,9 @@ public class InternshipService {
 
     public void deleteInternship(Long id) {
         internshipRepository.deleteById(id);
+    }
+
+    public boolean internshipExists(Long id) {
+        return internshipRepository.existsById(id);
     }
 }

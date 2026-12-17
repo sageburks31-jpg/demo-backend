@@ -1,6 +1,8 @@
 package com.pluralsight.demo.internship.controller;
 
+import com.pluralsight.demo.internship.exception.DuplicateEmailException;
 import com.pluralsight.demo.internship.model.Candidate;
+import com.pluralsight.demo.internship.model.Internship;
 import com.pluralsight.demo.internship.service.CandidateService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -23,20 +25,26 @@ public class CandidateController {
 
     @GetMapping
     public ResponseEntity<List<Candidate>> getAllCandidates() {
-        List<Candidate> candidates = candidateService.getAllCandidates();
-        return ResponseEntity.ok(candidates);
+        Optional<List<Candidate>> candidates = Optional.ofNullable(candidateService.getAllCandidates());
+        return candidates.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<Candidate> getCandidateById(@PathVariable Long id) {
-        Optional<Candidate> supplier = candidateService.getCandidateById(id);
+        Optional<Candidate> supplier = Optional.ofNullable(candidateService.getCandidateById(id));
         return supplier.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @PostMapping
     public ResponseEntity<Candidate> createCandidate(@RequestBody Candidate candidate) {
-        Candidate savedSupplier = candidateService.createCandidate(candidate);
-        return ResponseEntity.status(HttpStatus.CREATED).body(savedSupplier);
+        ResponseEntity<Candidate> responseEntity;
+        try {
+            Candidate created = candidateService.createCandidate(candidate);
+            responseEntity = ResponseEntity.status(HttpStatus.CREATED).body(created);
+        } catch (DuplicateEmailException e) {
+            responseEntity = ResponseEntity.status(HttpStatus.CONFLICT).build();
+        }
+        return responseEntity;
     }
 
     @PutMapping("/{id}")
