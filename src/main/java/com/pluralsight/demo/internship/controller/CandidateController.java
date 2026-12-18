@@ -35,7 +35,7 @@ public class CandidateController {
     }
 
     @GetMapping("/search/company={company}")
-    public ResponseEntity<List<Candidate>> searchByCompany(@PathVariable String company) {
+    public ResponseEntity<List<Candidate>> searchByCompany(@RequestParam String company) {
         List<Candidate> results = candidateService.searchByCompany(company);
         return ResponseEntity.ok(results);
     }

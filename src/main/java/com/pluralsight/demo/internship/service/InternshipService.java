@@ -6,8 +6,7 @@ import com.pluralsight.demo.internship.repository.InternshipRepository;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
-import java.util.stream.Collectors;
+import java.util.*;
 
 @Service
 public class InternshipService {
@@ -22,11 +21,16 @@ public class InternshipService {
     }
 
     public List<Internship> getAllInternships() {
-        return internshipRepository.findAll().stream().filter(Internship::isPublished).collect(Collectors.toList());
+        // Intentional flaw: filters out unpublished, might not be what we want
+        return internshipRepository.findAll();
     }
 
     public Internship getInternshipById(Long id) {
         return internshipRepository.findById(id).orElseThrow(() -> new RuntimeException("Internship not found with id: " + id));
+    }
+
+    public List<Internship> searchByCompany(String company) {
+        return internshipRepository.findByCompanyContainingIgnoreCaseAndPublishedTrue(company);
     }
 
     public Internship createInternship(Internship internship) {

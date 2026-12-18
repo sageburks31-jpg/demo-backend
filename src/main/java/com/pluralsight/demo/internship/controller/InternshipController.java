@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/internships")
@@ -22,9 +23,9 @@ public class InternshipController {
     }
 
     @GetMapping
-    public ResponseEntity<List<Internship>> getAllInternships() {
-        List<Internship> internships = internshipService.getAllInternships();
-        return ResponseEntity.ok(internships);
+    public ResponseEntity<List<Internship>> getAllCandidates() {
+        Optional<List<Internship>> candidates = Optional.ofNullable(internshipService.getAllInternships());
+        return candidates.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @GetMapping("/{id}")
@@ -37,6 +38,12 @@ public class InternshipController {
             responseEntity = ResponseEntity.status(HttpStatus.CONFLICT).build();
         }
         return responseEntity;
+    }
+
+    @GetMapping("/search/company={company}")
+    public ResponseEntity<List<Internship>> searchByCompany(@RequestParam String company) {
+        List<Internship> results = internshipService.searchByCompany(company);
+        return ResponseEntity.ok(results);
     }
 
     @PostMapping
