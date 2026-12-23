@@ -8,16 +8,16 @@ public class Candidate {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(columnDefinition = "ID")
+    @Column(name = "ID")
     private Long id;
 
-    @Column(columnDefinition = "NAME")
+    @Column(name = "NAME")
     private String name;
 
-    @Column(columnDefinition = "EMAIL")
+    @Column(name = "EMAIL")
     private String email;
 
-    @Column(columnDefinition = "FIELD_OF_STUDY")
+    @Column(name = "FIELD_OF_STUDY")
     private String fieldOfStudy;
 
     // Constructors

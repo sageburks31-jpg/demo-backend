@@ -8,22 +8,22 @@ public class Internship {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(columnDefinition = "ID")
+    @Column(name = "ID")
     private Long id;
 
-    @Column(columnDefinition = "TITLE")
+    @Column(name = "TITLE")
     private String title;
 
-    @Column(columnDefinition = "COMPANY")
+    @Column(name = "COMPANY")
     private String company;
     
-    @Column(columnDefinition = "DESCRIPTION")
+    @Column(name = "DESCRIPTION")
     private String description;
 
-    @Column(columnDefinition = "LOCATION")
+    @Column(name = "LOCATION")
     private String location;
 
-    @Column(columnDefinition = "PUBLISHED")
+    @Column(name = "PUBLISHED")
     private Boolean published;
 
     // Constructors
